@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sonal Kulkarni | Web Developer</title>
+  <meta name="description" content="Portfolio of Sonal Kulkarni, final-year B.Tech CS student and full-stack web developer.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <button id="menuBtn" class="icon-btn mobile-only" aria-label="Open sections">&#9776;</button>
+  <a href="#intro" class="logo"><span class="arrow">&#8599;</span> sonal.is-dev</a>
+  <nav class="top-links" aria-label="Quick links">
+    <a href="#intro">Home</a>
+    <a href="https://www.linkedin.com/in/sonal-kulkarni-988b20291" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+    <a href="Sonal_Kulkarni_Resume.pdf" target="_blank" rel="noopener">Resume &#8599;</a>
+  </nav>
+  <div class="top-right">
+    <button id="searchBtn" class="search"><span>Search sections...</span><kbd>Ctrl K</kbd></button>
+    <div class="clock"><span class="dot"></span><span id="clock">00:00:00</span></div>
+    <button id="musicBtn" class="icon-btn" aria-pressed="false" aria-label="Toggle ambient sound">&#9835;</button>
+    <button id="themeBtn" class="icon-btn" aria-label="Toggle theme">&#9728;</button>
+    <a class="icon-btn" href="https://github.com/sonal-28-k" target="_blank" rel="noopener" aria-label="GitHub">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- SIDEBAR (the "dashboard" menu) -->
+  <aside id="sidebar">
+    <h2>Sections</h2>
+    <ul id="sectionList">
+      <li><a href="#intro">Introduction</a></li>
+      <li><a href="#about">About Me</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills &amp; Tools</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </aside>
+
+  <main id="main">
+    <section id="intro" class="view" data-title="Introduction">
+      <h1>Sonal Kulkarni</h1>
+      <h2 class="tagline">Building the web, one component at a time!</h2>
+      <p>I am a final-year Computer Science student and web developer who builds full-stack applications with React.js, Flask and MongoDB. I currently work as a Website Developer Intern, turning designs into fast, responsive and reusable React components.</p>
+      <div class="actions">
+        <a class="btn primary" href="Sonal_Kulkarni_Resume.pdf" target="_blank" rel="noopener">Get Resume &#8599;</a>
+        <a class="btn ghost" href="mailto:sonal.k2817@gmail.com">&#9993; Send Mail</a>
+      </div>
+    </section>
+
+    <section id="about" class="view" data-title="About Me">
+      <h1>About Sonal</h1>
+      <h2 class="tagline">More than a résumé, let's dive deeper!</h2>
+      <p>I am a final-year B.Tech student in Computer Science and Business Systems at St. Vincent Pallotti College of Engineering and Technology, Nagpur. I enjoy building products end to end: responsive interfaces, REST APIs and databases that hold it all together.</p>
+      <p>My work ranges from a multilingual job portal for low-literacy workers to an AI tool that generates project ideas in under three seconds. Along the way I placed 4th nationally among 200+ teams at the HackRonyx hackathon.</p>
+      <p>I am looking for internships and entry-level roles in software development, full-stack development and AI-driven applications.</p>
+    </section>
+
+    <section id="projects" class="view" data-title="Projects">
+      <h1>Projects</h1>
+      <h2 class="tagline">Ideas turned into working software!</h2>
+      <div class="grid" id="projectGrid">
+        <article class="card">
+          <h3>RozgaarSathi | Multilingual Job Portal</h3>
+          <p>A full-stack platform connecting low-skilled workers with employers.</p>
+          <div class="more" hidden>
+            <p>100+ job listings across 5 categories, role-based dashboards for workers and employers, and Hindi, Marathi and English support. Average API response time stayed under 300 ms.</p>
+            <p class="stack">React.js, Flask, MongoDB Atlas</p>
+          </div>
+          <button class="link-btn" aria-expanded="false">Learn More...</button>
+        </article>
+        <article class="card">
+          <h3>AI-Driven Project Generator</h3>
+          <p>Personalised project ideas generated from your skills using the Groq API.</p>
+          <div class="more" hidden>
+            <p>Covers 15+ skill categories and returns results in under 3 seconds. Session history is stored in MongoDB Atlas with under 200 ms retrieval. Built by a team of 4 in a 2-week sprint.</p>
+            <p class="stack">React.js, Flask, MongoDB Atlas, Groq API</p>
+            <p><a href="https://github.com/sonal-28-k/HRXP-1_NEONPULSE" target="_blank" rel="noopener">View on GitHub &#8599;</a></p>
+          </div>
+          <button class="link-btn" aria-expanded="false">Learn More...</button>
+        </article>
+        <article class="card">
+          <h3>AI-Powered AirMouse Controller</h3>
+          <p>Control your computer with hand gestures and share files with a gesture.</p>
+          <div class="more" hidden>
+            <p>My major academic project, built by a team of four. Webcam hand tracking moves the cursor and triggers a gesture-based file sharing system. An IEEE conference paper was prepared for it.</p>
+            <p class="stack">Python, MediaPipe, PyAutoGUI</p>
+          </div>
+          <button class="link-btn" aria-expanded="false">Learn More...</button>
+        </article>
+        <article class="card">
+          <h3>BLACKWHALE | Cinematic Landing Page</h3>
+          <p>A scroll-driven landing page for a construction company.</p>
+          <div class="more" hidden>
+            <p>Video frames are scrubbed on a canvas as you scroll, with GSAP text animations and custom easing between checkpoints.</p>
+            <p class="stack">React (Vite), GSAP, Canvas</p>
+          </div>
+          <button class="link-btn" aria-expanded="false">Learn More...</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="view" data-title="Skills & Tools">
+      <h1>Skills &amp; Tools</h1>
+      <h2 class="tagline">Learned by building, breaking and fixing!</h2>
+      <p>I build responsive interfaces in React.js and Tailwind CSS, connect them to Flask REST APIs, and store data in MongoDB Atlas.</p>
+      <ul class="chips">
+        <li>HTML5</li><li>CSS3</li><li>JavaScript (ES6+)</li><li>Tailwind CSS</li><li>React.js</li>
+        <li>Responsive Design</li><li>Streamlit</li><li>Python</li><li>Flask</li><li>REST APIs</li>
+        <li>MongoDB Atlas</li><li>C</li><li>C++</li><li>Git</li><li>GitHub</li><li>Vercel</li><li>VS Code</li>
+      </ul>
+    </section>
+
+    <section id="experience" class="view" data-title="Experience">
+      <h1>Experience</h1>
+      <h2 class="tagline">The job is where the code meets real users!</h2>
+      <ol class="timeline">
+        <li>
+          <h3>Website Developer Intern &middot; Black Whale Infra Private Limited <span class="badge">Latest</span></h3>
+          <p class="date">June 2026 - Present</p>
+          <ul>
+            <li>Build responsive, cross-browser interfaces with React.js, JavaScript (ES6+), HTML5 and Tailwind CSS.</li>
+            <li>Turn UI/UX designs into modular, reusable React components that are easier to maintain.</li>
+            <li>Tune component structure and styling for performance and accessibility on all screen sizes.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section id="education" class="view" data-title="Education">
+      <h1>Education</h1>
+      <h2 class="tagline">Classrooms taught me the theory, projects taught me the rest!</h2>
+      <ol class="timeline">
+        <li>
+          <h3>B.Tech in Computer Science and Business Systems &middot; St. Vincent Pallotti College of Engineering and Technology, Nagpur</h3>
+          <p class="date">2023 - 2027</p>
+          <p>CGPA 8.43 | Latest SGPA 9.25. Coursework: Data Structures &amp; Algorithms, DBMS, OOP, Web Development, Operating Systems.</p>
+        </li>
+      </ol>
+      <h3 class="sub">Achievements &amp; Certifications</h3>
+      <ul class="plain">
+        <li>HackRonyx National Hackathon: 4th place among 200+ teams</li>
+        <li>NPTEL Data Mining for Decision Making: Elite + Silver</li>
+        <li>Anthropic AI Fluency (Framework &amp; Foundations): Generative AI fundamentals and prompt engineering</li>
+        <li>Scaler React.js &amp; JavaScript Training: 10+ hours of hands-on practice</li>
+      </ul>
+    </section>
+
+    <section id="contact" class="view" data-title="Contact">
+      <h1>Contact</h1>
+      <h2 class="tagline">Say hello before I start the next project!</h2>
+      <form id="contactForm" novalidate>
+        <label for="name">Name<span class="req">*</span></label>
+        <input id="name" name="name" type="text" placeholder="Your name" required>
+        <label for="email">Email<span class="req">*</span></label>
+        <input id="email" name="email" type="email" placeholder="Where can I reply?" required>
+        <label for="message">Message<span class="req">*</span></label>
+        <textarea id="message" name="message" rows="4" placeholder="Tell me about the role or project" required></textarea>
+        <p id="formStatus" role="status"></p>
+        <button class="btn primary wide" type="submit">Send message</button>
+      </form>
+    </section>
+
+    <nav id="pager" class="pager" aria-label="Section navigation"></nav>
+  </main>
+</div>
+
+<!-- SEARCH DIALOG -->
+<dialog id="searchDialog">
+  <input id="searchInput" type="search" placeholder="Jump to a section..." aria-label="Search sections" autocomplete="off">
+  <ul id="searchResults"></ul>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>

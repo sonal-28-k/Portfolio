@@ -1,0 +1,122 @@
+/* 1. Design tokens: colours live in variables so the theme toggle only swaps these */
+:root{
+  --bg:#09090b; --panel:#18181b; --line:#27272a; --text:#fafafa; --muted:#a1a1aa;
+  --accent:#7c1fff; --accent-text:#fff; --active:#27272a; --radius:12px;
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+:root[data-theme="light"]{
+  --bg:#ffffff; --panel:#f4f4f5; --line:#e4e4e7; --text:#18181b; --muted:#52525b; --active:#e4e4e7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* 2. Top bar: Flexbox row, fixed to the top */
+.topbar{position:fixed;inset:0 0 auto 0;height:64px;display:flex;align-items:center;gap:20px;
+  padding:0 24px;background:var(--bg);border-bottom:1px solid var(--line);z-index:20}
+.logo{font-weight:700;font-size:1.1rem;display:flex;gap:10px;align-items:center}
+.arrow{font-size:1.4rem}
+.top-links{display:flex;gap:20px;color:var(--muted)}
+.top-links a:hover,.top-links a:first-child{color:var(--text)}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.search{display:flex;justify-content:space-between;align-items:center;gap:40px;width:330px;
+  padding:10px 12px;background:var(--bg);color:var(--muted);border:1px solid var(--line);border-radius:10px;
+  font:inherit;cursor:pointer}
+kbd{font:inherit;font-size:.75rem;border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.clock{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);
+  border-radius:999px;font-variant-numeric:tabular-nums;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;background:#22c55e}
+.icon-btn{display:grid;place-items:center;width:40px;height:40px;background:none;border:0;
+  border-radius:50%;color:var(--text);font-size:1.25rem;cursor:pointer}
+.icon-btn:hover,.icon-btn[aria-pressed="true"]{background:var(--active)}
+.mobile-only{display:none}
+
+/* 3. Page layout: CSS Grid, fixed sidebar column + flexible content column */
+.layout{display:grid;grid-template-columns:320px 1fr;padding-top:64px;min-height:100vh}
+#sidebar{position:sticky;top:64px;height:calc(100vh - 64px);padding:40px 28px;border-right:1px dashed var(--line)}
+#sidebar h2{font-size:1.5rem;margin-bottom:20px}
+#sectionList a{display:block;padding:9px 12px;margin-bottom:4px;border-radius:10px;font-weight:500}
+#sectionList a:hover,#sectionList a.active{background:var(--active)}
+#main{padding:40px 56px 64px;max-width:1200px;width:100%}
+
+/* 4. Sections: only the active one is visible (JS toggles .active) */
+.view{display:none}
+.view.active{display:block;animation:swap .25s ease}
+@keyframes swap{from{opacity:0}to{opacity:1}}
+h1{font-size:clamp(2rem,4.5vw,3rem);letter-spacing:-.03em;line-height:1.15}
+.tagline{font-size:clamp(1.6rem,4vw,2.8rem);letter-spacing:-.03em;line-height:1.15;color:var(--muted);margin:6px 0 32px}
+.view p{font-size:1.15rem;margin-bottom:18px;max-width:75ch}
+
+/* 5. Buttons */
+.actions{display:flex;gap:16px;margin-top:32px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:8px;font-weight:600;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-text)}
+.btn.primary:hover{filter:brightness(1.15)}
+.btn.ghost:hover{background:var(--active)}
+.btn.wide{width:100%;justify-content:center;padding:16px}
+
+/* 6. Project cards: auto-fit grid, as many columns as fit */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.card h3{font-size:1.25rem;margin-bottom:10px}
+.card p{font-size:1rem;color:var(--muted);margin-bottom:12px}
+.card .stack{color:var(--text);font-weight:600}
+.card a{text-decoration:underline}
+.link-btn{background:none;border:0;color:var(--text);font:inherit;cursor:pointer;padding:0}
+.link-btn:hover{text-decoration:underline}
+
+/* 7. Skill chips */
+.chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.chips li{padding:12px 20px;border-radius:10px;font-weight:600;background:var(--panel);border:1px solid var(--line)}
+
+/* 8. Timeline: a left border line with round markers */
+.timeline{border-left:2px solid var(--line);margin:8px 0 32px 18px;padding-left:30px}
+.timeline>li{position:relative;margin-bottom:32px}
+.timeline>li::before{content:"";position:absolute;left:-42px;top:6px;width:20px;height:20px;border-radius:50%;
+  background:#1e3a8a;border:4px solid var(--bg);box-shadow:0 0 0 2px var(--line)}
+.timeline h3{font-size:1.25rem}
+.timeline li ul{list-style:disc;padding-left:20px;color:var(--muted);max-width:75ch}
+.timeline li ul li{margin-bottom:6px}
+.date{color:var(--muted);margin:4px 0 12px!important}
+.badge{font-size:.8rem;background:#1d4ed8;color:#fff;padding:3px 12px;border-radius:6px;margin-left:8px;vertical-align:middle}
+.sub{margin:8px 0 12px;font-size:1.25rem}
+.plain{list-style:disc;padding-left:20px;color:var(--muted);max-width:75ch}
+.plain li{margin-bottom:6px}
+
+/* 9. Contact form */
+form{display:flex;flex-direction:column;gap:8px}
+label{font-weight:600;margin-top:12px}
+.req{color:#ef4444}
+input,textarea{width:100%;padding:18px 14px;background:var(--panel);color:var(--text);border:1px solid var(--line);
+  border-radius:8px;font:inherit;resize:vertical}
+input:focus,textarea:focus{border-color:var(--accent);outline:none}
+#formStatus{min-height:1.5rem;margin:8px 0!important;font-size:1rem!important}
+#formStatus.error{color:#ef4444}#formStatus.ok{color:#22c55e}
+
+/* 10. Previous / Next buttons */
+.pager{display:flex;justify-content:space-between;margin-top:48px}
+.pager button{background:none;border:0;color:var(--text);font:inherit;font-weight:600;cursor:pointer;padding:8px}
+.pager button:hover{text-decoration:underline}
+
+/* 11. Search dialog */
+dialog{margin:12vh auto;width:min(560px,92vw);padding:12px;background:var(--panel);color:var(--text);
+  border:1px solid var(--line);border-radius:var(--radius)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+#searchInput{padding:12px;margin-bottom:8px}
+#searchResults a{display:block;padding:10px 12px;border-radius:8px}
+#searchResults a:hover,#searchResults a.sel{background:var(--active)}
+
+/* 12. Responsive: tablets and phones (media queries) */
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  #sidebar{position:fixed;top:64px;left:0;width:280px;z-index:15;background:var(--bg);transform:translateX(-100%);transition:transform .25s}
+  #sidebar.open{transform:none}
+  .mobile-only{display:grid}
+  .top-links,.search span,.search kbd,.clock{display:none}
+  .search{width:auto;padding:8px 12px}.search::before{content:"\1F50D"}
+  #main{padding:28px 20px 56px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
